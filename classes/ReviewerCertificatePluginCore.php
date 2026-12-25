@@ -361,7 +361,7 @@ class ReviewerCertificatePlugin extends GenericPlugin {
         // Check the type of object we received
         $reviewAssignment = null;
 
-        if ($templateVar instanceof \APP\submission\Submission) {
+        if ($templateVar instanceof \APP\submission\Submission || $templateVar instanceof \ReviewerSubmission || is_a($templateVar, 'Submission')) {
             // Template variable is a Submission - need to fetch ReviewAssignment from database
 
             // Get current user
